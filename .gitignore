@@ -1,0 +1,50 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+ENV/
+daniel_env.backup/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Logs and runtime output
+*.log
+logs/
+test_fallback_provider.log
+
+# Daniel runtime state / generated data
+data/
+memory/
+
+# Large local models and model repos
+models/
+
+# Node / frontend generated files
+node_modules/
+dist/
+build/
+daniel-ui/node_modules/
+daniel-ui/dist/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local backups of embedded repository metadata
+**/.git.local-backup/

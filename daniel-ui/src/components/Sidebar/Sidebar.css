@@ -1,0 +1,261 @@
+.sidebar {
+    position: relative;
+    z-index: 7;
+    min-height: 100vh;
+    width: 284px;
+    display: grid;
+    grid-template-rows: auto auto auto 1fr auto;
+    gap: 18px;
+    padding: 14px 8px 18px;
+    background: #202020;
+    border-right: 1px solid rgba(255, 255, 255, 0.04);
+    transition: width 0.18s ease;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.brand-row strong,
+.section-title,
+.tool-item,
+.recent-link,
+.settings-button {
+    font-family: "Google Sans", "Google Sans Text", Roboto, Arial, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.sidebar.collapsed {
+    width: 56px;
+}
+
+.sidebar button {
+    cursor: pointer;
+}
+
+.sidebar img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    filter: invert(1) brightness(1.7);
+    opacity: 0.9;
+}
+
+.sidebar-top,
+.brand-row,
+.sidebar-bottom {
+    display: flex;
+    align-items: center;
+}
+
+.sidebar-top {
+    justify-content: space-between;
+    min-height: 30px;
+    padding: 0 4px;
+}
+
+.brand-row {
+    gap: 10px;
+    min-width: 0;
+}
+
+.brand-mark {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #1a8cff, #0060a8);
+    color: #ffffff;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.brand-row strong {
+    color: #f2f2f2;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.sidebar-toggle,
+.settings-button {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: transparent;
+}
+
+.sidebar-toggle:hover,
+.settings-button:hover,
+.tool-item:hover,
+.recent-link:hover {
+    background: rgba(255, 255, 255, 0.065);
+}
+
+.tool-nav,
+.project-section,
+.recent-section {
+    display: grid;
+    gap: 6px;
+}
+
+.section-title {
+    margin: 14px 4px 4px;
+    color: #a6a6aa;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.tool-item {
+    min-height: 32px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: transparent;
+    color: #ffffff;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.tool-item.active {
+    background: rgba(0, 0, 0, 0.28);
+}
+
+.project-button {
+    background: rgba(70, 87, 120, 0.24);
+}
+
+.text-icon {
+    width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.recent-section {
+    align-content: start;
+    min-height: 0;
+}
+
+.recent-list {
+    display: grid;
+    gap: 8px;
+}
+
+.recent-link {
+    min-height: 24px;
+    padding: 2px 4px;
+    border-radius: 6px;
+    background: transparent;
+    color: #ffffff;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.recent-link,
+.settings-button {
+    font-weight: 500;
+}
+
+.sidebar-bottom {
+    justify-content: stretch;
+}
+
+.settings-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 0 8px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.hide-label {
+    display: none;
+}
+
+.sidebar.collapsed {
+    grid-template-rows: auto auto auto 1fr auto;
+    padding-inline: 10px;
+}
+
+.sidebar.collapsed .sidebar-top {
+    justify-content: center;
+    padding: 0;
+}
+
+.sidebar.collapsed .brand-row {
+    display: none;
+}
+
+.sidebar.collapsed .sidebar-toggle {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar.collapsed .tool-item {
+    justify-content: center;
+    padding: 0;
+    border-radius: 999px;
+}
+
+.sidebar.collapsed .project-section {
+    display: grid;
+}
+
+.sidebar.collapsed .project-section .tool-item:not(.project-button) {
+    display: none;
+}
+
+.sidebar.collapsed .sidebar-bottom {
+    justify-content: center;
+}
+
+.sidebar.collapsed .settings-button {
+    width: 34px;
+    justify-content: center;
+    padding: 0;
+}
+
+@media (max-width: 720px) {
+    .sidebar {
+        width: 100% !important;
+        min-height: 0;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto;
+        gap: 10px;
+        position: sticky;
+        top: 0;
+        padding: 10px 12px;
+    }
+
+    .tool-nav,
+    .project-section,
+    .recent-section,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .brand-row,
+    .sidebar.collapsed .brand-row {
+        display: flex;
+    }
+}

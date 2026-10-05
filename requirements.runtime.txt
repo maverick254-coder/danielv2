@@ -1,0 +1,10 @@
+flask
+flask-cors
+python-dotenv
+requests
+langchain-ollama
+ollama
+faiss-cpu
+sentence-transformers
+pynput
+
